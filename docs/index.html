@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veida AI OpenAPI 3.1, Remote MCP &amp; Photo Retouching Exposure Workbench</title>
+  <meta name="description" content="Unlimited free AI image generator. Sign in with Google to make pictures and edit your own photos on Veida AI Image v1 with no limit and no card. Client-side photo highlight/glare exposure analyzer, before/after split viewer, and Streamable HTTP MCP configurator.">
+  <meta name="robots" content="index, follow">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Veida AI OpenAPI 3.1 & Photo Retouching Exposure Workbench",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any",
+    "url": "https://veida.ai/",
+    "description": "Unlimited free AI image generator. Sign in with Google to make pictures and edit your own photos on Veida AI Image v1 with no limit and no card. Client-side HTML5 Canvas highlight/shadow clipping inspector and Streamable HTTP MCP configurator."
+  }
+  </script>
+  <style>
+    :root{--bg:#0b0f18;--card:#131a29;--card2:#1a2438;--bd:#2b3854;--tx:#eef3fd;--mu:#9baac7;--ac:#6993ff;--ok:#37d39b;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--sans:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);line-height:1.65}
+    a{color:#8eb7ff;text-decoration:none;word-break:break-word} a:hover{text-decoration:underline}
+    .wrap{max-width:1060px;margin:0 auto;padding:22px}
+    .hero{background:linear-gradient(135deg,#18233c,#101626);border:1px solid var(--bd);border-radius:16px;padding:26px;margin-bottom:20px}
+    .hero h1{margin:0 0 10px;font-size:clamp(1.4rem,3vw,2rem);line-height:1.25}
+    .lead{margin:0 0 12px;color:#dce6fa;font-size:1.02rem}
+    .mu{color:var(--mu)}
+    .tag{display:inline-block;padding:4px 10px;border-radius:999px;background:#1f2e4e;border:1px solid #354b78;color:#bad0ff;font-size:.82rem;margin:0 6px 8px 0}
+    .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+    @media(max-width:860px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:20px}
+    .card h2{margin:0 0 10px;font-size:1.2rem}
+    .row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:11px}
+    button{background:var(--card2);color:var(--tx);border:1px solid var(--bd);border-radius:9px;padding:8px 13px;font-size:.9rem;cursor:pointer;font-family:inherit}
+    button:hover{border-color:var(--ac)}
+    button.active{background:var(--ac);color:#081020;border-color:var(--ac);font-weight:600}
+    button.primary{background:var(--ok);color:#061711;border-color:var(--ok);font-weight:600}
+    input[type=range]{width:100%}
+    select,textarea{width:100%;background:#0d1320;color:var(--tx);border:1px solid var(--bd);border-radius:9px;padding:9px 11px;font-family:inherit;font-size:.93rem}
+    textarea{min-height:80px;resize:vertical}
+    label{display:block;font-size:.85rem;color:var(--mu);margin:10px 0 4px}
+    canvas{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--bd);background:#090d14}
+    pre{background:#090d14;border:1px solid var(--bd);border-radius:10px;padding:13px;overflow:auto;font-family:var(--mono);font-size:.82rem;line-height:1.5;color:#cfe0ff;margin:10px 0 0}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+    .stat{background:#0d1320;border:1px solid var(--bd);border-radius:10px;padding:10px;text-align:center}
+    .stat strong{display:block;font-size:1.1rem;color:#8eb7ff}
+    ul.links{columns:2;gap:18px;padding-left:18px;margin:8px 0 0}
+    @media(max-width:720px){ul.links{columns:1}}
+    ul.links li{margin-bottom:6px;font-size:.9rem}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <span class="tag">OpenAPI 3.1</span>
+        <span class="tag">Streamable HTTP MCP</span>
+        <span class="tag">Client-Side Exposure Audit</span>
+        <span class="tag">Before/After Split Canvas</span>
+      </div>
+      <h1>Veida AI OpenAPI 3.1, Remote MCP &amp; Photo Retouching Exposure Workbench</h1>
+      <p class="lead">Unlimited free AI image generator. Sign in with Google to make pictures and edit your own photos on Veida AI Image v1 with no limit and no card.</p>
+      <p class="mu">Inspect portrait shine, glass glare, and shadow clipping locally in your browser before running an image generation or photo edit on <a href="https://veida.ai/">Veida AI</a>. Drop any JPG, PNG, or WebP file below (processed 100% client-side) or copy the Streamable HTTP MCP JSON-RPC config.</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Client-Side Glare / Exposure Audit &amp; Split Viewer</h2>
+        <div class="row">
+          <input type="file" id="imgFile" accept="image/*">
+          <button type="button" id="loadSample" class="active">Load Synthetic Portrait/Glare Test</button>
+          <button type="button" id="exportAudit" class="primary">Export Audit PNG</button>
+        </div>
+        <canvas id="auditCanvas" width="720" height="420"></canvas>
+        <label for="splitSlider">Before / After Glare-Highlight Mask Split (<span id="splitVal">50</span>%)</label>
+        <input type="range" id="splitSlider" min="5" max="95" value="50">
+        <div class="stats">
+          <div class="stat"><strong id="stLuma">—</strong><span class="mu">Mean Luma</span></div>
+          <div class="stat"><strong id="stHi">—</strong><span class="mu">Glare / Hi Clip</span></div>
+          <div class="stat"><strong id="stLo">—</strong><span class="mu">Shadow Clip</span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2. MCP Client Config &amp; Retouching JSON-RPC Builder</h2>
+        <label for="preset">Retouching / Generation Preset</label>
+        <select id="preset">
+          <option value="portrait">Natural Daylight Portrait (Nano Banana 3)</option>
+          <option value="headshot">Office Headshot Flyaway Cleanup</option>
+          <option value="product">E-Commerce Bottle &amp; Label Cleanup</option>
+          <option value="jewelry">Macro Jewelry Glare Cleanup</option>
+        </select>
+        <label for="res">Target Resolution</label>
+        <select id="res">
+          <option value="1K">1K Preview</option>
+          <option value="2K" selected>2K Standard</option>
+          <option value="4K">4K Print / Commercial</option>
+        </select>
+        <label for="prompt">Instruction Prompt</label>
+        <textarea id="prompt">Clear temporary skin blemishes and forehead shine while preserving natural skin pores, facial identity, and daylight balance.</textarea>
+        <div class="row" style="margin-top:10px">
+          <button type="button" id="copyCfg">Copy .mcp.json</button>
+          <button type="button" id="copyRpc">Copy JSON-RPC Call</button>
+          <span id="copyMsg" class="mu" style="font-size:.84rem"></span>
+        </div>
+        <pre id="rpcPreview"></pre>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>3. Official Endpoints, Pricing &amp; Tool Directory</h2>
+      <p>Connect directly to <a href="https://veida.ai/">Veida AI</a> via the hosted Streamable HTTP MCP endpoint or explore the live OpenAPI 3.1 contract. Free Google sign-in unlocks unlimited <strong>Veida AI Image v1</strong> with no card; flat monthly unlimited plans on <a href="https://veida.ai/">Veida AI</a> start at <strong>Basic $14.99/mo</strong> (GPT Image 2.5 &amp; 2.6 up to 2K), with <strong>Plus $24.99/mo</strong>, <strong>Pro $89.99/mo</strong>, and <strong>Max $149.99/mo</strong> covering all 14 models up to 4K.</p>
+      <ul class="links">
+        <li><a href="https://veida.ai/image">https://veida.ai/image</a></li>
+        <li><a href="https://veida.ai/pricing">https://veida.ai/pricing</a></li>
+        <li><a href="https://veida.ai/mcp">https://veida.ai/mcp</a></li>
+        <li><a href="https://veida.ai/api/mcp">https://veida.ai/api/mcp</a></li>
+        <li><a href="https://veida.ai/api/v1/openapi.json">https://veida.ai/api/v1/openapi.json</a></li>
+        <li><a href="https://veida.ai/llms.txt">https://veida.ai/llms.txt</a></li>
+        <li><a href="https://veida.ai/image/ai-photo-retouching">https://veida.ai/image/ai-photo-retouching</a></li>
+        <li><a href="https://veida.ai/image/ai-architectural-rendering">https://veida.ai/image/ai-architectural-rendering</a></li>
+        <li><a href="https://veida.ai/image/ai-sprite-sheet-generator">https://veida.ai/image/ai-sprite-sheet-generator</a></li>
+        <li><a href="https://veida.ai/image/ai-texture-generator">https://veida.ai/image/ai-texture-generator</a></li>
+        <li><a href="https://veida.ai/image/ai-inpainting">https://veida.ai/image/ai-inpainting</a></li>
+        <li><a href="https://veida.ai/image/3d-floor-plan-rendering">https://veida.ai/image/3d-floor-plan-rendering</a></li>
+        <li><a href="https://veida.ai/image/ai-ad-creative-generator">https://veida.ai/image/ai-ad-creative-generator</a></li>
+        <li><a href="https://veida.ai/image/ai-visual-novel-generator">https://veida.ai/image/ai-visual-novel-generator</a></li>
+        <li><a href="https://veida.ai/image/ai-fashion-photography">https://veida.ai/image/ai-fashion-photography</a></li>
+        <li><a href="https://veida.ai/image/ai-angle-changer">https://veida.ai/image/ai-angle-changer</a></li>
+        <li><a href="https://veida.ai/pt/image/gpt-image-2-6">https://veida.ai/pt/image/gpt-image-2-6</a></li>
+        <li><a href="https://veida.ai/pt/image/seedream-5-5">https://veida.ai/pt/image/seedream-5-5</a></li>
+        <li><a href="https://veida.ai/tr/image/gpt-image-2-6">https://veida.ai/tr/image/gpt-image-2-6</a></li>
+        <li><a href="https://veida.ai/tr/image/seedream-5-5">https://veida.ai/tr/image/seedream-5-5</a></li>
+      </ul>
+      <p class="mu" style="margin-top:12px;font-size:.86rem">Related Interactive Workbenches (Tier-2):
+        <a href="https://veida-image-studio.kedge.run/">https://veida-image-studio.kedge.run/</a> ·
+        <a href="https://veida.html2site.com/">https://veida.html2site.com/</a> ·
+        <a href="https://dw2jory4p7bu.shippage.app/">https://dw2jory4p7bu.shippage.app/</a> ·
+        <a href="https://learn.ynteractive.com/content/ai-tools/image-generation#tool-veida-ai">https://learn.ynteractive.com/content/ai-tools/image-generation#tool-veida-ai</a>
+      </p>
+    </section>
+  </div>
+
+  <script>
+    const PRESETS = {
+      portrait: 'Clear temporary skin blemishes and forehead shine while preserving natural skin pores, facial identity, and daylight balance.',
+      headshot: 'Tidy stray flyaway hairs and soften uneven overhead shadow while keeping natural facial features and crisp suit texture.',
+      product:  'Remove surface lint, micro-scuffs, and harsh window glare on glass while preserving every printed label character intact.',
+      jewelry:  'Clean micro-dust and distracting room reflections on gold surfaces while keeping sharp metallic facets and natural luster.'
+    };
+    const canvas = document.getElementById('auditCanvas');
+    const ctx = canvas.getContext('2d');
+    const off = document.createElement('canvas');
+    off.width = 720; off.height = 420;
+    const octx = off.getContext('2d');
+    const splitEl = document.getElementById('splitSlider');
+    const promptEl = document.getElementById('prompt');
+    const resEl = document.getElementById('res');
+    const rpcPreview = document.getElementById('rpcPreview');
+
+    function drawSynthetic() {
+      const w = off.width, h = off.height;
+      const bg = octx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, '#1e2b45'); bg.addColorStop(1, '#0c101a');
+      octx.fillStyle = bg; octx.fillRect(0, 0, w, h);
+      // Warm portrait / bottle gradient with simulated specular glare hotspot
+      const subj = octx.createRadialGradient(w * 0.48, h * 0.46, 15, w * 0.48, h * 0.46, 175);
+      subj.addColorStop(0, '#ffffff');
+      subj.addColorStop(0.22, '#f2c9a6');
+      subj.addColorStop(0.65, '#8c5d46');
+      subj.addColorStop(1, '#121826');
+      octx.fillStyle = subj;
+      octx.beginPath(); octx.arc(w * 0.48, h * 0.48, 165, 0, Math.PI * 2); octx.fill();
+      renderAudit();
+    }
+
+    function renderAudit() {
+      const w = canvas.width, h = canvas.height;
+      const splitX = Math.round((Number(splitEl.value) / 100) * w);
+      document.getElementById('splitVal').textContent = splitEl.value;
+      const src = octx.getImageData(0, 0, w, h);
+      const d = src.data;
+      let sum = 0, hi = 0, lo = 0;
+      const out = ctx.createImageData(w, h);
+      const od = out.data;
+      const pxCount = w * h;
+      for (let i = 0; i < d.length; i += 4) {
+        const px = (i / 4) % w;
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        sum += luma;
+        if (luma >= 242) hi++;
+        if (luma <= 14) lo++;
+        if (px >= splitX && luma >= 242) {
+          od[i] = 255; od[i + 1] = 88; od[i + 2] = 108; od[i + 3] = 255;
+        } else if (px >= splitX && luma <= 14) {
+          od[i] = 80; od[i + 1] = 135; od[i + 2] = 255; od[i + 3] = 255;
+        } else {
+          od[i] = r; od[i + 1] = g; od[i + 2] = b; od[i + 3] = 255;
+        }
+      }
+      ctx.putImageData(out, 0, 0);
+      ctx.strokeStyle = '#37d39b'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(splitX, 0); ctx.lineTo(splitX, h); ctx.stroke();
+      ctx.fillStyle = 'rgba(11,15,24,.75)'; ctx.fillRect(12, 12, 118, 26); ctx.fillRect(w - 178, 12, 166, 26);
+      ctx.fillStyle = '#eef3fd'; ctx.font = '600 12px ui-monospace, monospace';
+      ctx.fillText('ORIGINAL', 24, 29);
+      ctx.fillText('GLARE / CLIP AUDIT', w - 166, 29);
+      document.getElementById('stLuma').textContent = (sum / pxCount).toFixed(1);
+      document.getElementById('stHi').textContent = ((hi / pxCount) * 100).toFixed(1) + '%';
+      document.getElementById('stLo').textContent = ((lo / pxCount) * 100).toFixed(1) + '%';
+    }
+
+    function updateRpc() {
+      const rpc = {
+        endpoint: 'https://veida.ai/api/mcp',
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'tools/call',
+        params: {
+          name: 'edit_image',
+          arguments: { model: 'nano-banana-3', resolution: resEl.value, prompt: promptEl.value.trim() }
+        }
+      };
+      rpcPreview.textContent = JSON.stringify(rpc, null, 2);
+    }
+
+    document.getElementById('imgFile').addEventListener('change', e => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const img = new Image();
+      img.onload = () => {
+        octx.clearRect(0, 0, off.width, off.height);
+        const scale = Math.min(off.width / img.width, off.height / img.height);
+        const dw = img.width * scale, dh = img.height * scale;
+        octx.fillStyle = '#0b0f18'; octx.fillRect(0, 0, off.width, off.height);
+        octx.drawImage(img, (off.width - dw) / 2, (off.height - dh) / 2, dw, dh);
+        renderAudit();
+      };
+      img.src = URL.createObjectURL(f);
+    });
+    document.getElementById('loadSample').addEventListener('click', drawSynthetic);
+    splitEl.addEventListener('input', renderAudit);
+    document.getElementById('preset').addEventListener('change', e => { promptEl.value = PRESETS[e.target.value]; updateRpc(); });
+    [promptEl, resEl].forEach(el => el.addEventListener('input', updateRpc));
+    document.getElementById('exportAudit').addEventListener('click', () => {
+      const a = document.createElement('a'); a.download = 'veida-retouch-exposure-audit.png'; a.href = canvas.toDataURL('image/png'); a.click();
+    });
+    const cp = (t, l) => navigator.clipboard.writeText(t).then(() => {
+      document.getElementById('copyMsg').textContent = `${l} copied`;
+      setTimeout(() => document.getElementById('copyMsg').textContent = '', 2000);
+    });
+    document.getElementById('copyCfg').addEventListener('click', () => cp(JSON.stringify({ mcpServers: { 'veida-ai': { type: 'http', url: 'https://veida.ai/api/mcp' } } }, null, 2), '.mcp.json'));
+    document.getElementById('copyRpc').addEventListener('click', () => cp(rpcPreview.textContent, 'JSON-RPC'));
+    drawSynthetic();
+    updateRpc();
+  </script>
+</body>
+</html>
